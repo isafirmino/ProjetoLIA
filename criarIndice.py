@@ -17,8 +17,6 @@ def criarIndice(df, caminhoSaida):
     embeddingSumulas = modeloEmbedding.encode(listaSumulas, show_progress_bar=True)
     print("\nEmbeddings gerados!")
 
-    print(f"formato da matriz embeddings: {embeddingSumulas.shape}")
-
     #IMPLEMENTACAO FAISS
     embeddingSumulas = np.array(embeddingSumulas).astype('float32')
 
@@ -32,7 +30,7 @@ def criarIndice(df, caminhoSaida):
 
     print(f"\nÍndice criado. Total de vetores no indice: {indiceFaiss.ntotal}")
 
-    print(f"\nSalvando índice no arquivo {caminhoSaida}")
+    print(f"\nSalvando índice no arquivo {caminhoSaida}\n")
     faiss.write_index(indiceFaiss, caminhoSaida)
 
 if __name__ == "__main__":

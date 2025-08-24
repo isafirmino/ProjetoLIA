@@ -20,7 +20,7 @@ def construirDados():
         dfSumulas = fazerScraping(caminhoParquet)
         criarIndice(dfSumulas, caminhoIndex)
 
-        print("Construcao concluida.")
+        print("Construcao concluida.\n")
     else:
         print("Banco de dados encontrados, pronto para prosseguir.")
 

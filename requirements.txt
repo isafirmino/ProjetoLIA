@@ -1,0 +1,7 @@
+pandas
+faiss
+sentence_transformers 
+numpy 
+os
+bs4 
+requests
