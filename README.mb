@@ -1,0 +1,52 @@
+RAG para Análise de Súmulas do STJ
+
+1. Visão Geral do Projeto
+
+Este projeto implementa um sistema de Retrieval-Augmented Generation (RAG), projetado para resolver um desafio prático no campo do Direito: verificar se uma ementa jurídica está em consonância com alguma das súmulas do Superior Tribunal de Justiça (STJ).
+A aplicação foi construída com uma arquitetura modular em Python, priorizando a clareza, a reutilização de código e a facilidade de manutenção. O sistema é capaz de construir sua própria base de conhecimento a partir do zero e realizar buscas semânticas em alta velocidade.
+
+2. Arquitetura e Decisões de Design
+
+O projeto é estruturado em módulos distintos, cada um com uma responsabilidade única, seguindo as melhores práticas de engenharia de software. O main.py atua como um orquestrador, importando e utilizando as funcionalidades dos outros módulos.
+    
+    2.1. Estrutura Modular (import)
+
+        A comunicação entre os diferentes componentes do sistema (coleta de dados, criação de índice e a aplicação principal) é feita através de import de funções. Esta abordagem foi escolhida por ser mais eficiente, segura e "Pythonica". Ela permite um acoplamento mais coeso entre as partes da aplicação, facilitando testes e a passagem de dados na memória.
+    
+    2.2. Pipeline do RAG
+
+        1 - Construção Automática da Base de Conhecimento:
+
+            Na primeira execução, o sistema automaticamente verifica a ausência dos arquivos de dados.
+            Ele então chama a função fazerScraping do módulo projeto.py para extrair todas as súmulas do site do STJ e salvá-las em um arquivo sumulas.parquet.
+            Em seguida, invoca a função criarIndice de criarIndice.py para gerar os embeddings vetoriais (usando Sentence-Transformers) e construir um índice FAISS, que é salvo como sumulas.index.
+        
+        2 - Recuperação de Informação (Retrieval):
+
+            Quando o usuário fornece uma ementa, o sistema a converte em um vetor de embedding.
+            O índice FAISS é então utilizado para realizar uma busca por similaridade semântica em altíssima velocidade, retornando as súmulas mais relevantes para a ementa em questão.
+        
+        3 - Apresentação dos Resultados (Modo Offline):
+
+            O sistema apresenta de forma clara as súmulas encontradas, junto com a sua pontuação de similaridade (Distância Euclidiana), permitindo uma análise direta pelo usuário.
+    
+    2.3. Decisão de Design: Modo Offline e a API Comentada
+        
+        A etapa final de um sistema RAG completo envolve a Geração de uma análise textual por um Modelo de Linguagem Grande (LLM). 
+        A integração com APIs externas (como OpenAI) foi completamente desenvolvida e está presente no código, porém intencionalmente comentada.
+        Motivo da Decisão:
+            Para garantir que este projeto seja universalmente acessível, 100% gratuito e executável em qualquer máquina sem a necessidade de chaves de API ou configuração de faturamento, optei por entregar a versão final em um modo offline.
+            Esta abordagem garante uma experiência de avaliação sem barreiras, ao mesmo tempo que demonstra a capacidade técnica para integrar o sistema a serviços de LLM de ponta. 
+            O código comentado serve como prova de conceito da engenharia de prompt e da lógica de chamada de API.
+    
+    3.   meu_projeto_rag/
+            ├── main.py                 # Script principal.
+            ├── projeto.py              # Módulo responsável pelo web scraping das súmulas.
+            ├── criarIndice.py          # Módulo responsável pela criação dos embeddings e do índice FAISS.
+            ├── data/                   # Pasta criada na primeira execução para armazenar os dados.
+            ├── promptTeste.txt         # Ementa de exemplo pedida.
+            ├── prompt522.txt           # Ementa igual
+            ├── prompt522E.txt          # Ementa com palavras trocadas por suas antagônicas
+            ├── prompt522S.txt          # Ementa com palavras trocadas por sinônimos
+            ├── README.md               # Este arquivo de documentação.
+            └── requirements.txt        # Lista de dependências para instalação com 'pip'.
