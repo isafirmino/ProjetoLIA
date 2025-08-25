@@ -8,24 +8,22 @@ import os
 def criarIndice(df, caminhoSaida):
 
     print("\nCarregando modelo de embedding")
-    modeloEmbedding = SentenceTransformer('neuralmind/bert-base-portuguese-cased')
+    modeloEmbedding = SentenceTransformer('distiluse-base-multilingual-cased-v1')
     print("\nModelo carregado!")
 
-    df['texto_para_embedding'] = df['titulo'] + ". " + df['enunciado']
-    listaSumulas = df['texto_para_embedding'].tolist()
+    listaSumulas = df['verbete'].tolist()
 
     print("Gerando embeddings. Isso pode levar alguns minutos.")
     embeddingSumulas = modeloEmbedding.encode(listaSumulas, show_progress_bar=True)
     print("\nEmbeddings gerados!")
 
     #IMPLEMENTACAO FAISS
-    embeddingSumulas = embeddingSumulas.astype('float32')
-    faiss.normalize_L2(embeddingSumulas)
+    embeddingSumulas = np.array(embeddingSumulas).astype('float32')
 
     dimensao = embeddingSumulas.shape[1]
 
     print("\nCriando índice Faiss.")
-    indiceFaiss = faiss.IndexFlatIP(dimensao)
+    indiceFaiss = faiss.IndexFlatL2(dimensao)
 
     print("\nAdicionando vetores ao índice.")
     indiceFaiss.add(embeddingSumulas)

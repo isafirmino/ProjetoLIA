@@ -28,11 +28,9 @@ def buscarSumulas(prompt, k, modeloEmbedding, indiceFaiss, dfSumula):
     embeddingPrompt = modeloEmbedding.encode([prompt])
     embeddingPrompt = np.array(embeddingPrompt).astype("float32")
 
-    faiss.normalize_L2(embeddingPrompt)
-
-    similaridade, idSumulas = indiceFaiss.search(embeddingPrompt, k)
+    distancias, idSumulas = indiceFaiss.search(embeddingPrompt, k)
     resultadoDf = dfSumula.iloc[idSumulas[0]]
-    resultadoDf["similaridade"] = similaridade[0]
+    resultadoDf["distancias"] = distancias[0]
 
     return resultadoDf
 
@@ -90,7 +88,7 @@ def main():
 
     indiceFaiss = faiss.read_index(caminhoIndex)
 
-    modeloEmbedding = SentenceTransformer('neuralmind/bert-base-portuguese-cased')
+    modeloEmbedding = SentenceTransformer('distiluse-base-multilingual-cased-v1')
 
     while True:
 
@@ -117,19 +115,15 @@ def main():
                 print("\nNenhuma sumula relevante encontrada.")
             
             
-            if resultadoDf.iloc[0]['similaridade'] < 0.65: 
-                print("\nATENÇÃO!\nNenhuma súmula com alta relevância encontrada. Seguem as mais próximas:\n")
+            if resultadoDf.iloc[0]['distancias'] > 0.80:
+                print("\nATENÇÃO!\nNão foi encontrada a sumula, segue abaixo as sumulas mais parecidas:\n")
             else:
-                print("\nForam encontradas súmulas relevantes!\n")
+                print("\nFoi encontrada sumula parecida!")
             
-            resultadoDf = resultadoDf.sort_values(by="similaridade", ascending=False)
-
             for index, row in resultadoDf.iterrows():
                 print(f"{row["numero"]}\n")
-                print(f"Similaridade: {row["similaridade"]}")
-                print(f"{row["titulo"]}")
-                print(f"{row["enunciado"]}")
-                print(f"{row["orgao"]}\n")
+                print(f"Similaridade: {row["distancias"]}")
+                print(f"{row["verbete"]}")
 
         except FileNotFoundError:
             print(f"\nERRO: Arquivo '{prompt}' não encontrado.")
