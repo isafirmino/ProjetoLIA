@@ -32,12 +32,15 @@ def fazerScraping(caminhoParquet):
                 tituloSumula = titulo.get_text(strip=True) if titulo else "N/A"
                 enuncioadoSumula = enunciado.get_text(strip=True) if enunciado else "N/A"
                 orgaoSumula = orgao.get_text(strip=True) if orgao else "N/A"
+                textoCompleto = verbete.get_text(strip=True) if verbete else "N/A"
+
 
                 dictSumula = {
                     "numero" : numeroSumula,
+                    "verbete" : textoCompleto,
                     "titulo" : tituloSumula,
-                    'enunciado' : enuncioadoSumula,
-                    'orgao' : orgaoSumula,
+                    "enunciado" : enuncioadoSumula,
+                    "orgao" : orgaoSumula,
                 }
 
                 listaDados.append(dictSumula)
