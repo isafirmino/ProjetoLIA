@@ -45,8 +45,8 @@ O projeto é estruturado em módulos distintos, cada um com uma responsabilidade
             ├── criarIndice.py          # Módulo responsável pela criação dos embeddings e do índice FAISS.
             ├── data/                   # Pasta criada na primeira execução para armazenar os dados.
             ├── promptTeste.txt         # Ementa de exemplo pedida.
-            ├── prompt522.txt           # Ementa igual
-            ├── prompt522E.txt          # Ementa com palavras trocadas por suas antagônicas
-            ├── prompt522S.txt          # Ementa com palavras trocadas por sinônimos
+            ├── prompt522.txt           # Sumula igual
+            ├── prompt522E.txt          # Sumula com palavras trocadas por suas antagônicas
+            ├── prompt522S.txt          # Sumula com palavras trocadas por sinônimos
             ├── README.md               # Este arquivo de documentação.
             └── requirements.txt        # Lista de dependências para instalação com 'pip'.
